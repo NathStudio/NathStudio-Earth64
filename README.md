@@ -2,6 +2,8 @@
 
 Moteur web qui génère des bâtiments et maisons 3D à partir d'un rectangle dessiné sur une carte. **Tout est calculé dans le navigateur** (Web Worker) : aucune donnée utilisateur n'est envoyée à un serveur NathStudio. Inspiré des idées d'[Earth 64](https://github.com/supermochi64/earth64) (MIT), sans reprise de son code ni de son imagerie.
 
+**Version en ligne : https://nathstudio.github.io/NathStudio-Earth64/**
+
 ![Barcelone](docs/screenshot-barcelona.png)
 
 ## Lancer
