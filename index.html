@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NathStudio Earth64</title>
+<style>*{box-sizing:border-box}html,body{color:#1d232b;height:100%;margin:0;font:14px system-ui,sans-serif}#app{grid-template-rows:auto 1fr auto;grid-template-columns:420px 1fr;height:100%;display:grid}header{color:#fff;background:#1d232b;grid-column:1/3;align-items:center;gap:12px;padding:8px 14px;display:flex}header b{font-size:16px}header span{opacity:.7}#side{border-right:1px solid #ccd;flex-direction:column;min-height:0;display:flex}#map{flex:1;min-height:240px}#panel{border-top:1px solid #ccd;flex-direction:column;gap:8px;max-height:45%;padding:10px;display:flex;overflow:auto}#view{background:#bcd6ea;min-height:0;position:relative}#view canvas{width:100%;height:100%;display:block}.row{gap:6px;display:flex}input[type=text]{flex:1;padding:6px}button{cursor:pointer;background:#fff;border:1px solid #556;border-radius:4px;padding:6px 10px}button.primary{color:#fff;background:#2457d6;border-color:#2457d6}button:disabled{opacity:.5;cursor:default}#msg{min-height:1.3em;font-weight:600}#msg.err{color:#b3261e}#log{color:#445;white-space:pre-wrap;font-size:12px}footer{background:#eef0f4;border-top:1px solid #ccd;grid-column:1/3;padding:5px 14px;font-size:12px}#attr b{font-weight:600}.sr{background:#ffffffd9;border-radius:4px;padding:4px 8px;font-size:12px;position:absolute;top:8px;left:8px}@media (max-width:800px){#app{grid-template-rows:auto 45% 1fr auto;grid-template-columns:1fr}header,footer{grid-column:1}}</style>
+  <script type="module" crossorigin src="./assets/index-BHSNTIdv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Ds4Udj8m.css">
+</head>
+<body>
+<div id="app">
+  <header><b>NathStudio Earth64</b><span>bâtiments 3D depuis une zone dessinée — calcul 100 % dans le navigateur</span></header>
+  <section id="side">
+    <div id="map"></div>
+    <div id="panel">
+      <div class="row"><input id="q" type="text" placeholder="Rechercher un lieu (Nominatim)" /><button id="go">Chercher</button></div>
+      <div class="row"><button id="draw">Dessiner la zone</button><button id="gen" class="primary" disabled>Générer</button><button id="demo">Démo Barcelone</button></div>
+      <div id="msg">Cherchez un lieu puis dessinez un rectangle (150 à 600 m de côté).</div>
+      <div id="log"></div>
+    </div>
+  </section>
+  <section id="view"><div class="sr" id="stats">Aucune scène</div></section>
+  <footer id="attr">Sources : —</footer>
+</div>
+</body>
+</html>
