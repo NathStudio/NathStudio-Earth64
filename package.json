@@ -1,0 +1,28 @@
+{
+  "name": "nathstudio-earth64",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Moteur web qui génère des bâtiments 3D réalistes depuis une zone dessinée sur une carte. Calcul 100 % navigateur.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "licenses": "node scripts/gen-licenses.mjs"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/leaflet": "^1.9.23",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

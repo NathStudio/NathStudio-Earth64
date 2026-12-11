@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NathStudio Earth64</title>
+<style>
+  *{box-sizing:border-box} html,body{margin:0;height:100%;font:14px system-ui,sans-serif;color:#1d232b}
+  #app{display:grid;grid-template-columns:420px 1fr;grid-template-rows:auto 1fr auto;height:100%}
+  header{grid-column:1/3;padding:8px 14px;background:#1d232b;color:#fff;display:flex;gap:12px;align-items:center}
+  header b{font-size:16px} header span{opacity:.7}
+  #side{display:flex;flex-direction:column;border-right:1px solid #ccd;min-height:0}
+  #map{flex:1;min-height:240px}
+  #panel{padding:10px;display:flex;flex-direction:column;gap:8px;border-top:1px solid #ccd;max-height:45%;overflow:auto}
+  #view{position:relative;background:#bcd6ea;min-height:0}
+  #view canvas{display:block;width:100%;height:100%}
+  .row{display:flex;gap:6px} input[type=text]{flex:1;padding:6px}
+  button{padding:6px 10px;border:1px solid #556;background:#fff;border-radius:4px;cursor:pointer}
+  button.primary{background:#2457d6;color:#fff;border-color:#2457d6} button:disabled{opacity:.5;cursor:default}
+  #msg{min-height:1.3em;font-weight:600} #msg.err{color:#b3261e} #log{color:#445;font-size:12px;white-space:pre-wrap}
+  footer{grid-column:1/3;padding:5px 14px;font-size:12px;background:#eef0f4;border-top:1px solid #ccd}
+  #attr b{font-weight:600} .sr{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.85);padding:4px 8px;border-radius:4px;font-size:12px}
+  @media (max-width:800px){#app{grid-template-columns:1fr;grid-template-rows:auto 45% 1fr auto}header,footer{grid-column:1}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><b>NathStudio Earth64</b><span>bâtiments 3D depuis une zone dessinée — calcul 100 % dans le navigateur</span></header>
+  <section id="side">
+    <div id="map"></div>
+    <div id="panel">
+      <div class="row"><input id="q" type="text" placeholder="Rechercher un lieu (Nominatim)" /><button id="go">Chercher</button></div>
+      <div class="row"><button id="draw">Dessiner la zone</button><button id="gen" class="primary" disabled>Générer</button><button id="demo">Démo Barcelone</button></div>
+      <div id="msg">Cherchez un lieu puis dessinez un rectangle (150 à 600 m de côté).</div>
+      <div id="log"></div>
+    </div>
+  </section>
+  <section id="view"><div class="sr" id="stats">Aucune scène</div></section>
+  <footer id="attr">Sources : —</footer>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
